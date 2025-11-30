@@ -9,11 +9,15 @@ app: FastAPI = FastAPI()
 # tiny db database configuration
 Database: TinyDB = TinyDB("todos.json")
 
-@app.get("/")
+@app.get("/",  response_class=HTMLResponse)
 async def root():
-    return {
-        "message": "This is the root of the Todiastiea. Go to '/docs' for more info!"
-    }
+    return (
+    '''
+    <body style="background-color: #141414;">
+    <h1 style="color: green; text-align: center; padding:15rem; background-color: black;font-style: italic;">This is the root of the <span style="color: blueviolet;">Todiastiea</span>. Go to '/docs' for more info!</h1>
+    <body />
+    '''
+    )
 
 
 @app.post("/add_task")
