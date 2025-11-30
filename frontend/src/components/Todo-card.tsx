@@ -12,7 +12,7 @@ import { Input } from "./ui/input";
 export default function TodoCard() {
   return (
     <>
-      <Card className="h-[80vh] sm:mt-1 mt-5 w-full">
+      <Card className="h-[80vh] mt-3 w-full">
         <CardHeader className="text-center gap-3">
           <CardTitle>Add Todo</CardTitle>
           <CardDescription>Add Todo task entry here!</CardDescription>
