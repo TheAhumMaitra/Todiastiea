@@ -36,7 +36,7 @@ async def root():
 
 
 @app.post("/add_task")
-async def add_task(task_text, response: Response):
+async def add_task(task_text):
     try:
         Database.insert({"todo": f"{task_text}"})
 
