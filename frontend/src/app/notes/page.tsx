@@ -23,7 +23,7 @@ import {
 
 async function FetchNotes() {
   let notes_raw_data = await fetch(`${process.env.API_URL}/view_notes`);
-  let notes = await notes_raw_data.json();
+  let notes : TodoItem[] = await notes_raw_data.json();
   return await notes;
 }
 
@@ -39,14 +39,14 @@ async function ResultNotes() {
             key={id}
             className="p-3 w-full m-4 bg-background text-foreground flex flex-col gap-3 text-center font-bold italic"
           >
-            <p>{(data as TodoItem).todo}</p>
+            <p>{data.todo}</p>
           </div>
         ))}
       </div>
     );
   } else {
     return(
-      <p>NOthing!</p>
+      <p>Nothing!</p>
     );
   }
 }
