@@ -39,7 +39,7 @@ async function ResultNotes() {
             key={id}
             className="p-3 w-full m-4 bg-background text-foreground flex flex-col gap-3 text-center font-bold italic"
           >
-            <p>{data.todo}</p>
+            <p>{(data as TodoItem).todo}</p>
           </div>
         ))}
       </div>
